@@ -108,6 +108,28 @@ router.get("/logs", admin, async (req, res) => {
     }
 })
 
+router.get("/txt", searchLimiter, async (req, res) => {
+    try {
+        const ip = req.socket.remoteAddress;
+        Logger.info(`txt (searches) query called with search url-${req.originalUrl}, from IP:${req.ip}, remoteAddress:${ip}`)
+        // throw new Error('Search is disabled for now, until further notice')
+        if (req.originalUrl.indexOf('?') > -1 && req.originalUrl.indexOf('txt?txt') > -1) {
+            const result = await masjidService.getSearchMasjids(req.query);
+            const resultToSend = {
+                code: 200,
+                status: 'OK',
+                data: result
+            }
+            return res.send(JSON.stringify(resultToSend)).status(200)
+        }
+        else {
+            return res.send(`the Masjids with the request parameters could not be found`).status(402);
+        }
+    } catch (e) {
+        res.send(`Error occured while retreiving masjids - ${e}`).status(500);
+    }
+})
+
 router.get("/search", searchLimiter, async (req, res) => {
     try {
         const ip = req.socket.remoteAddress;

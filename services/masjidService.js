@@ -7,7 +7,7 @@ require('dotenv').config()
 
 async function checkIfCoordinatesAvaillable(lat, lng, rad) {
     //check if exact coordinates are available
-    Logger.info(`checking if coordinates - ${lat},${lng} are available - <a href="https://google.com/search?q=${lat}%2C${lng}" target="_blank">Search</a>, <a href="https://www.google.com/maps/@${lat},${lng},15z" target="_blank">Open in maps</a>`)
+    Logger.info(`checking if coordinates - ${lat},${lng} are available - <a href="https://google.com/search?q=${lat}%2C${lng}" target="_blank" style="color:red;">Search</a>, <a href="https://www.google.com/maps/@${lat},${lng},15z" target="_blank">Open in maps</a>`)
     let res = false
     try {
         let d = new Date();
