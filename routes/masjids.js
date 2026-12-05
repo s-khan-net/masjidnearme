@@ -130,7 +130,7 @@ router.get("/txt", searchLimiter, async (req, res) => {
     }
 })
 
-router.get("/search", searchLimiter, async (req, res) => {
+router.get("/masjid-searches", searchLimiter, async (req, res) => {
     try {
         const ip = req.socket.remoteAddress;
         Logger.info(`searches query called with search url-${req.originalUrl}, from IP:${req.ip}, remoteAddress:${ip}`)
