@@ -6,7 +6,7 @@ const auth = require("../middleware/auth");
 const Logger = require("../services/loggerService");
 const fs = require("fs");
 const admin = require("../middleware/admin");
-const { searchLimiter } = require("../middleware/rateLimiters");
+const { searchLimiter, txtSearchLimiter } = require("../middleware/rateLimiters");
 
 router.get("/:lat/:lng/:radius/:limit/:verified?", async (req, res) => {
     try {
@@ -108,7 +108,7 @@ router.get("/logs", admin, async (req, res) => {
     }
 })
 
-router.get("/txt", searchLimiter, async (req, res) => {
+router.get("/txt", txtSearchLimiter, async (req, res) => {
     try {
         const ip = req.socket.remoteAddress;
         Logger.info(`txt (searches) query called with search url-${req.originalUrl}, from IP:${req.ip}, remoteAddress:${ip}`)
